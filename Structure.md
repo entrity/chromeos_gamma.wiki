@@ -26,4 +26,4 @@ res = drmModeCrtcSetGamma(fd, crtc_id, gamma_size, r, g, b);
     - `drmModeRes *res = drmModeGetResources(fd)`
     - run sum of valid fds and 'connectors'
   - organize array of `fd_connector *connectors` for foregoing
-  - `struct pipe_ctx ctx = {connector_count, connectors, self->crtc_mask, self->connector_ranks, bs_rank_skip, 0 }`
+  - `struct pipe_ctx ctx = {connector_count, connectors, self->crtc_mask, self->connector_ranks, UINT32_MAX, 0 }`
