@@ -1,0 +1,1 @@
+1. [drmModeCrtcSetGamma](https://sourcecodebrowser.com/libdrm/2.4.15/xf86drm_mode_8h.html#a95b96c1caeae6d2c1224800cc84fcb46)
