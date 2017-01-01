@@ -12,6 +12,33 @@ ret = set_gamma(fd, pipe.crtc_id, gamma_size, table, gamma);
 res = drmModeCrtcSetGamma(fd, crtc_id, gamma_size, r, g, b);
 ```
 
+## Example c_id
+
+```
+// static bool pipe_piece_crtc(void *c, void *p)
+struct pipe_internal *pipe = p;
+drmModeRes *res = pipe->connector->res;
+pipe->crtc_id = res->crtcs[crtc_index];
+// ...
+// static struct sp_dev *create_sp_dev_from_name(char *name)
+struct sp_dev *dev;
+dev = calloc(1, sizeof(*dev));
+strcpy(devPath, "/dev/dri/");
+strcat(devPath, name);
+fd = open(devPath, O_RDWR);
+dev->fd = fd;
+r = drmModeGetResources(dev->fd);
+dev->num_crtcs = r->count_crtcs;
+dev->crtcs = calloc(dev->num_crtcs, sizeof(struct sp_crtc));
+for (i = 0; i < dev->num_crtcs; i++) {
+  dev->crtcs[i].crtc = drmModeGetCrtc(dev->fd, r->crtcs[i]);
+  if (!dev->crtcs[i].crtc) {
+    printf("failed to get crtc %d\n", i); goto err;
+  }
+  dev->crtcs[i].pipe = i;
+}
+```
+
 ## Example Plumber
 
 - `alloc` memory for `plumber`
