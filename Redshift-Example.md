@@ -1,13 +1,13 @@
 Redshift provides a great effect and a decent interface. See [Redshift source code](https://github.com/jonls/redshift/blob/master/src/gamma-randr.c)
 
-** Command line interface **
+**Command line interface**
 ```
 redshift -O 3000 # manual one-shot turn-on
 redshift -x # turn off
 ```
 
 
-** src/gamma-randr.c **
+**src/gamma-randr.c**
 ```
 #include <xcb/xcb.h>
 #include <xcb/randr.h>
